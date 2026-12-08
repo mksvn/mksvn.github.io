@@ -10,6 +10,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
+  <!--CASE-STUDY-MODAL-STYLES-->
   <style>
     :root {
       --bg: #141414;
@@ -20,64 +21,43 @@
       --text-strong: #ffffff;
       --text-muted: #b5b5b5;
       --text-subtle: #9a9a9a;
-      --accent: #00d4ca;
-      --accent-hover: #7ff0ea;
+      --brand: #00d4ca;
+      --brand-hover: #7ff0ea;
       --mono: 'Space Mono', ui-monospace, monospace;
       --sans: Inter, system-ui, sans-serif;
     }
     * { box-sizing: border-box; }
     html { color-scheme: dark; }
-    body { margin: 0; min-height: 100vh; background: var(--bg); color: var(--text); font: 16px/1.55 var(--sans); overflow-x: hidden; }
-    a { color: var(--accent); }
-    a:hover { color: var(--accent-hover); }
-    :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    body { margin: 0; min-height: 100vh; display: flex; flex-direction: column; background: var(--bg); color: var(--text); font: 16px/1.55 var(--sans); overflow-x: hidden; }
+    a { color: var(--brand); }
+    a:hover { color: var(--brand-hover); }
+    :focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
     .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
+    /* The page fills the screen so the side lines run to the bottom */
+    .page { flex: 1; display: flex; flex-direction: column; }
+
     /* Grid lines: a 1200px column with full-height side lines; sections divided by full-width lines with "+" marks */
-    .wrap { position: relative; max-width: 1200px; margin: 0 auto; border-left: 1px solid var(--line); border-right: 1px solid var(--line); }
+    .wrap { position: relative; width: 100%; max-width: 1200px; margin: 0 auto; border-left: 1px solid var(--line); border-right: 1px solid var(--line); }
     .rule { position: relative; border-top: 1px solid var(--line); }
-    .cross { position: absolute; top: -7px; width: 13px; height: 13px; color: var(--accent); pointer-events: none; }
+    .grow { flex: 1; display: flex; flex-direction: column; }
+    .grow > .wrap { flex: 1; }
+    .cross { position: absolute; top: -7px; width: 13px; height: 13px; color: var(--brand); pointer-events: none; }
     .cross--left { left: -7px; }
     .cross--right { right: -7px; }
 
     /* Intro */
     .intro { padding: 36px 32px 32px; display: flex; flex-direction: column; gap: 14px; }
-    .intro h1 { margin: 0; font: 700 64px/1.02 var(--sans); letter-spacing: -0.035em; color: var(--accent); }
+    .intro h1 { margin: 0; font: 700 64px/1.02 var(--sans); letter-spacing: -0.035em; color: var(--brand); }
     .intro-row { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 12px 24px; }
-    .role { margin: 0; font: 400 14px var(--mono); letter-spacing: 0.1em; text-transform: uppercase; }
+    .roles { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; }
+    .role { margin: 0; font: 400 14px var(--mono); letter-spacing: 0.1em; text-transform: uppercase; color: var(--text); }
     .contact { display: flex; align-items: center; gap: 12px; }
-    .link { min-height: 44px; display: inline-flex; align-items: center; padding: 0; border: 0; background: none; cursor: pointer; font: 400 13px var(--mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); text-decoration: underline; text-underline-offset: 4px; }
-    .link:hover { color: var(--accent-hover); }
+    .link { min-height: 44px; display: inline-flex; align-items: center; padding: 0; border: 0; background: none; cursor: pointer; font: 400 13px var(--mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--brand); text-decoration: underline; text-underline-offset: 4px; }
+    .link:hover { color: var(--brand-hover); }
     .sep { color: #5a5a5a; }
-    .copied { font: 400 12px var(--mono); color: var(--accent); }
+    .copied { font: 400 12px var(--mono); color: var(--brand); }
     .copied:empty { display: none; }
-
-    /* Filter bar: cells separated by 1px lines that meet the side lines */
-    .fbar { display: grid; grid-template-columns: auto 52px repeat(3, auto) 12rem minmax(0, 1fr); gap: 1px; background: var(--line); border-bottom: 1px solid var(--line); }
-    .fbar > * { background: var(--bg); }
-    .ftitle { padding: 0 20px; display: flex; align-items: center; min-height: 48px; white-space: nowrap; }
-    .ftitle h2 { margin: 0; font: 600 18px/1.2 var(--sans); color: var(--text-strong); }
-    .ficon { display: flex; align-items: center; justify-content: center; color: var(--text-subtle); }
-    .ctrl { height: 100%; min-height: 48px; padding: 0 16px; border: 0; background: var(--bg); color: var(--text); cursor: pointer; white-space: nowrap; font: 400 12px var(--mono); letter-spacing: 0.06em; text-transform: uppercase; }
-    .ctrl:hover { background: var(--bg-hover); }
-    .ctrl:focus-visible { outline-offset: -2px; }
-    .seg[aria-pressed="true"] { background: var(--bg-raised); color: var(--accent); box-shadow: inset 0 -2px 0 var(--accent); }
-    .seg .n { color: var(--text-subtle); }
-    .fskills { position: relative; }
-    .ddb { width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
-    .ddb.is-hot { background: var(--bg-raised); color: var(--accent); }
-    .menu { position: absolute; top: calc(100% + 1px); left: -1px; z-index: 5; min-width: calc(100% + 2px); margin: 0; padding: 8px 0; border: 1px solid var(--line); background: var(--bg); box-shadow: 0 12px 24px rgba(0, 0, 0, 0.5); }
-    .menu[hidden] { display: none; }
-    .opt { display: flex; align-items: center; gap: 10px; min-height: 36px; padding: 0 16px; font-size: 14px; cursor: pointer; white-space: nowrap; }
-    .opt:hover { background: var(--bg-hover); }
-    .opt .label { flex: 1; }
-    .opt .n { font: 400 11px var(--mono); color: var(--text-subtle); }
-    .chk { appearance: none; width: 15px; height: 15px; margin: 0; border: 1px solid #5a5a5a; border-radius: 3px; background: transparent; cursor: pointer; flex-shrink: 0; }
-    .chk:checked { background: var(--accent); border-color: var(--accent); box-shadow: inset 0 0 0 3px var(--bg); }
-    .fend { padding: 0 18px; display: flex; align-items: center; justify-content: flex-end; gap: 20px; }
-    .clear { min-height: 44px; padding: 0; border: 0; background: none; cursor: pointer; font: 400 12px var(--mono); letter-spacing: 0.06em; text-transform: uppercase; color: var(--accent); }
-    .clear[hidden] { display: none; }
-    .count { font: 400 12px var(--mono); color: var(--text-subtle); white-space: nowrap; }
 
     /* Table: continuous vertical lines from header through every row */
     .table { margin: 0; padding: 0; list-style: none; }
@@ -86,98 +66,128 @@
     .tr > :last-child { border-right: 0; }
     .th { padding: 12px 20px; font: 400 12px var(--mono); letter-spacing: 0.06em; text-transform: uppercase; color: var(--text-subtle); }
     .row:hover { background: #181818; }
-    .date { padding: 20px; display: flex; align-items: flex-start; gap: 10px; font: 400 13px/1.9 var(--mono); color: var(--accent); }
-    .date::before { content: ""; width: 8px; height: 8px; margin-top: 9px; background: var(--accent); flex-shrink: 0; }
-    .name { padding: 18px 20px; display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+    .date { padding: 20px; display: flex; align-items: flex-start; gap: 10px; font: 400 13px/1.9 var(--mono); color: var(--brand); }
+    .date::before { content: ""; width: 8px; height: 8px; margin-top: 9px; background: var(--brand); flex-shrink: 0; }
+    .name { padding: 18px 20px; display: flex; flex-direction: column; align-items: flex-start; gap: 4px; min-width: 0; }
     .name a { font: 400 24px/1.2 var(--sans); letter-spacing: -0.02em; color: var(--text-strong); text-decoration: none; }
     .name a:hover { text-decoration: underline; text-underline-offset: 4px; }
-    .product { font: 400 12px var(--mono); color: var(--accent); }
+    .product { font: 400 12px var(--mono); color: var(--brand); }
     .meta { padding: 22px 20px; font: 400 12px/1.6 var(--mono); color: var(--text-muted); }
-    .empty { padding: 32px 20px; color: var(--text-muted); }
+    .empty { padding: 32px 20px; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 20px; color: var(--text-muted); }
+
+    /* Column filters: the Skills and Type headers open filter menus */
+    .fcell { position: relative; padding: 0; }
+    .fbtn { width: 100%; height: 100%; min-height: 44px; padding: 12px 20px; display: flex; align-items: center; justify-content: space-between; gap: 10px; border: 0; background: none; cursor: pointer; text-align: left; white-space: nowrap; font: inherit; letter-spacing: inherit; text-transform: inherit; color: inherit; }
+    .fbtn:hover { background: var(--bg-hover); color: var(--text); }
+    .fbtn:focus-visible { outline-offset: -2px; }
+    .fbtn[aria-expanded="true"] { background: var(--bg-raised); color: var(--text); }
+    .fbtn.is-on { color: var(--brand); box-shadow: inset 0 -2px 0 var(--brand); }
+    .fbtn .fval { overflow: hidden; text-overflow: ellipsis; }
+    .fbtn svg { flex-shrink: 0; }
+    .menu { position: absolute; top: calc(100% + 1px); right: -1px; z-index: 5; min-width: calc(100% + 2px); width: max-content; max-width: calc(100vw - 24px); padding: 8px 0; border: 1px solid var(--line); background: var(--bg); box-shadow: 0 12px 24px rgba(0, 0, 0, 0.5); text-transform: none; letter-spacing: normal; }
+    .menu[hidden] { display: none; }
+    .menu fieldset { margin: 0; padding: 0; border: 0; min-width: 0; }
+    .opt { display: flex; align-items: center; gap: 10px; min-height: 36px; padding: 0 16px; font: 400 14px var(--sans); color: var(--text); cursor: pointer; white-space: nowrap; }
+    .opt:hover { background: var(--bg-hover); }
+    .opt .label { flex: 1; }
+    .opt .n { font: 400 11px var(--mono); color: var(--text-subtle); }
+    .chk { appearance: none; width: 15px; height: 15px; margin: 0; border: 1px solid #5a5a5a; border-radius: 3px; background: transparent; cursor: pointer; flex-shrink: 0; }
+    .chk[type="radio"] { border-radius: 50%; }
+    .chk:checked { background: var(--brand); border-color: var(--brand); box-shadow: inset 0 0 0 3px var(--bg); }
+    .clear { min-height: 36px; padding: 0 16px; border: 0; background: none; cursor: pointer; font: 400 12px var(--mono); letter-spacing: 0.06em; text-transform: uppercase; color: var(--brand); }
+    .clear:hover { color: var(--brand-hover); }
+    .clear[hidden] { display: none; }
+    .menu .clear { width: 100%; margin-top: 4px; border-top: 1px solid var(--line); text-align: left; }
+    .empty .clear { padding: 0; min-height: 44px; }
 
     @media (max-width: 1100px) {
       .tr { grid-template-columns: 7.5rem minmax(0, 1fr) 9rem; }
-      .col-skills { display: none; }
+      .tr.thead { grid-template-columns: 7.5rem minmax(0, 1fr) auto 9rem; }
+      .row .col-skills { display: none; }
     }
     @media (max-width: 900px) {
-      .fbar { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-      .ftitle, .fskills, .fend { grid-column: 1 / -1; }
-      .ficon { display: none; }
       .tr { grid-template-columns: 6.5rem minmax(0, 1fr); }
-      .tr > :nth-child(2) { border-right: 0; }
-      .col-type { display: none; }
+      .tr.thead { grid-template-columns: 6.5rem minmax(0, 1fr) auto auto; }
+      .row > :nth-child(2) { border-right: 0; }
+      .row .col-type { display: none; }
     }
     @media (max-width: 560px) {
       .intro { padding: 28px 20px 24px; }
-      .seg { padding: 0 6px; letter-spacing: 0.02em; }
       .intro h1 { font-size: 44px; }
+      .th { padding: 12px 14px; }
+      .fcell { padding: 0; }
+      .fbtn { padding: 12px 12px; gap: 6px; }
+      .fbtn .fval { display: none; }
     }
   </style>
 </head>
 <body>
-  <section aria-labelledby="name">
-    <div class="wrap">
-      <div class="intro">
-        <h1 id="name" aria-label="Michelle Meksavanh">m:\meksavanh</h1>
-        <div class="intro-row">
-          <p class="role">Design Technologist</p>
-          <div class="contact">
-            <span class="copied" id="copied" aria-live="polite"></span>
-            <button type="button" class="link" id="copy-email" data-email="m.mksvn@gmail.com" aria-label="Email: copy m.mksvn@gmail.com">Email</button>
-            <span class="sep" aria-hidden="true">•</span>
-            <a class="link" href="/portfolio/Michelle-Meksavanh-Resume.pdf">Resume</a>
+  <div class="page" id="page">
+    <section aria-labelledby="name">
+      <div class="wrap">
+        <div class="intro">
+          <h1 id="name" aria-label="Michelle Meksavanh">m:\meksavanh</h1>
+          <div class="intro-row">
+            <div class="roles">
+              <p class="role">Design Technologist</p>
+              <span class="sep" aria-hidden="true">•</span>
+              <h2 class="role" id="work-title">Case studies</h2>
+            </div>
+            <div class="contact">
+              <span class="copied" id="copied" aria-live="polite"></span>
+              <button type="button" class="link" id="copy-email" data-email="m.mksvn@gmail.com" aria-label="Email: copy m.mksvn@gmail.com">Email</button>
+              <span class="sep" aria-hidden="true">•</span>
+              <a class="link" href="/portfolio/Michelle-Meksavanh-Resume.pdf">Resume</a>
+            </div>
           </div>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <section id="work" class="rule" aria-labelledby="work-title">
-    <div class="wrap">
-      <svg class="cross cross--left" viewBox="0 0 13 13" aria-hidden="true"><path d="M6.5 0v13M0 6.5h13" stroke="currentColor" /></svg>
-      <svg class="cross cross--right" viewBox="0 0 13 13" aria-hidden="true"><path d="M6.5 0v13M0 6.5h13" stroke="currentColor" /></svg>
+    <section id="work" class="rule grow" aria-labelledby="work-title">
+      <div class="wrap">
+        <svg class="cross cross--left" viewBox="0 0 13 13" aria-hidden="true"><path d="M6.5 0v13M0 6.5h13" stroke="currentColor" /></svg>
+        <svg class="cross cross--right" viewBox="0 0 13 13" aria-hidden="true"><path d="M6.5 0v13M0 6.5h13" stroke="currentColor" /></svg>
 
-      <div class="fbar">
-        <div class="ftitle"><h2 id="work-title">Case studies</h2></div>
-        <div class="ficon" aria-hidden="true">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M3 5h18l-7 8.5V19l-4 2v-7.5z" /></svg>
+        <div class="tr thead">
+          <span class="th">/ Date</span>
+          <span class="th">/ Name</span>
+          <div class="th fcell" data-filter="skills">
+            <button type="button" class="fbtn" id="skills-btn" aria-expanded="false" aria-controls="skills-menu">
+              <span class="fval">/ Skills<span id="skills-val"></span></span>
+              <svg width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" /></svg>
+            </button>
+            <div class="menu" id="skills-menu" hidden>
+              <fieldset id="skills-opts"><legend class="visually-hidden">Filter by skill</legend></fieldset>
+              <button type="button" class="clear" id="skills-clear" hidden>Clear skills ✕</button>
+            </div>
+          </div>
+          <div class="th fcell" data-filter="type">
+            <button type="button" class="fbtn" id="type-btn" aria-expanded="false" aria-controls="type-menu">
+              <span class="fval">/ Type<span id="type-val"></span></span>
+              <svg width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" /></svg>
+            </button>
+            <div class="menu" id="type-menu" hidden>
+              <fieldset id="type-opts"><legend class="visually-hidden">Filter by type</legend></fieldset>
+            </div>
+          </div>
         </div>
-        <!-- Type toggle: buttons are rendered by the script (All · Design + build · Design) -->
-        <span id="type-anchor" hidden></span>
-        <div class="fskills">
-          <button type="button" class="ctrl ddb" id="skills-btn" aria-expanded="false" aria-controls="skills-menu">
-            <span id="skills-label">Any skill</span>
-            <svg width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" /></svg>
-          </button>
-          <fieldset class="menu" id="skills-menu" hidden>
-            <legend class="visually-hidden">Skills</legend>
-          </fieldset>
-        </div>
-        <div class="fend">
-          <button type="button" class="clear" id="clear" hidden>Clear ✕</button>
-          <span class="count" id="count" aria-live="polite"></span>
-        </div>
+        <ul class="table" id="rows" aria-labelledby="work-title"></ul>
+        <p class="visually-hidden" id="count" aria-live="polite"></p>
       </div>
-
-      <div class="tr" role="presentation">
-        <span class="th">/ Date</span>
-        <span class="th">/ Name</span>
-        <span class="th col-skills">/ Skills</span>
-        <span class="th col-type">/ Type</span>
-      </div>
-      <ul class="table" id="rows" aria-labelledby="work-title"></ul>
-    </div>
-  </section>
+    </section>
+  </div>
+  <div id="cs-root"></div>
 
   <script>
-    // Case studies. Edit here: title, product name, date, type and skills.
-    // href: where each row links. The portfolio has no deep links yet, so all go to /portfolio/.
+    // Case studies. Edit here: id, title, product name, date, type and skills.
+    // id: the case study the row opens (the same ids as the case study modal below).
     const CASE_STUDIES = [
-      { date: '2024–26', title: 'From audit to Storybook: one system for design and code', product: 'Design System', type: 'Design + build', skills: ['Design systems', 'Accessibility', 'Front-end code'], href: '/portfolio/' },
-      { date: '2025.Q3', title: 'A video library, designed and built end to end', product: 'Video Library', type: 'Design + build', skills: ['UX design', 'Front-end code'], href: '/portfolio/' },
-      { date: '2025', title: 'Answers where customers get stuck', product: 'Help Center', type: 'Design', skills: ['UX research', 'Information architecture', 'Accessibility'], href: '/portfolio/' },
-      { date: '2024', title: 'A hotel restaurant’s ordering system, rebuilt around the menu', product: 'PebblePOS', type: 'Design', skills: ['Usability testing', 'Design systems'], href: '/portfolio/' },
-      { date: '2018', title: 'Brand and design system for a smartwatch startup', product: 'HeyDay', type: 'Design + build', skills: ['Branding', 'Design systems', 'Front-end code'], href: '/portfolio/' },
+      { id: 'design-system', date: '2024–26', title: 'From audit to Storybook: one system for design and code', product: 'Design System', type: 'Design + build', skills: ['Design systems', 'Accessibility', 'Front-end code'] },
+      { id: 'video-library', date: '2025', title: 'A video library, designed and built end to end', product: 'Video Library', type: 'Design + build', skills: ['UX design', 'Front-end code'] },
+      { id: 'help-center', date: '2025', title: 'Answers where customers get stuck', product: 'Help Center', type: 'Design', skills: ['UX research', 'Information architecture', 'Accessibility'] },
+      { id: 'pebblepos', date: '2024', title: 'A hotel restaurant’s ordering system, rebuilt around the menu', product: 'PebblePOS', type: 'Design', skills: ['Usability testing', 'Design systems'] },
+      { id: 'heyday', date: '2018', title: 'Brand and design system for a smartwatch startup', product: 'HeyDay', type: 'Design + build', skills: ['Branding', 'Design systems', 'Front-end code'] },
     ];
     const TYPES = [['All', null], ['Design + build', 'Design + build'], ['Design', 'Design']];
 
@@ -188,41 +198,52 @@
     const bySkill = (c) => state.skills.length === 0 || c.skills.some((s) => state.skills.includes(s));
     const byType = (c) => !state.type || c.type === state.type;
 
-    // Type toggle
-    const typeButtons = TYPES.map(([label, value]) => {
-      const b = el('button', 'ctrl seg');
-      b.type = 'button';
-      b.addEventListener('click', () => { state.type = value; render(); });
-      b.append(document.createTextNode(label + ' '), el('span', 'n'));
-      b._value = value;
-      return b;
-    });
-    const typeGroup = document.createDocumentFragment();
-    typeButtons.forEach((b) => typeGroup.append(b));
-    $('type-anchor').replaceWith(typeGroup);
-
-    // Skills menu
-    const menu = $('skills-menu');
-    const skillInputs = ALL_SKILLS.map((skill) => {
+    const option = (type, name, labelText, onChange) => {
       const label = el('label', 'opt');
       const input = el('input', 'chk');
-      input.type = 'checkbox';
-      input.addEventListener('change', () => {
-        state.skills = input.checked ? [...state.skills, skill] : state.skills.filter((s) => s !== skill);
+      input.type = type;
+      input.name = name;
+      input.addEventListener('change', onChange);
+      const n = el('span', 'n');
+      label.append(input, el('span', 'label', labelText), n);
+      return { label, input, n };
+    };
+
+    // Type menu (one choice)
+    const typeInputs = TYPES.map(([labelText, value]) => {
+      const o = option('radio', 'type', labelText, () => { state.type = value; render(); });
+      $('type-opts').append(o.label);
+      return { ...o, value };
+    });
+
+    // Skills menu (any of the checked skills)
+    const skillInputs = ALL_SKILLS.map((skill) => {
+      const o = option('checkbox', 'skills', skill, () => {
+        state.skills = o.input.checked ? [...state.skills, skill] : state.skills.filter((s) => s !== skill);
         render();
       });
-      const n = el('span', 'n');
-      label.append(input, el('span', 'label', skill), n);
-      menu.append(label);
-      return { skill, input, n };
+      $('skills-opts').append(o.label);
+      return { ...o, skill };
     });
-    const skillsBtn = $('skills-btn');
-    const setMenu = (open) => { menu.hidden = !open; skillsBtn.setAttribute('aria-expanded', String(open)); render(); };
-    skillsBtn.addEventListener('click', () => setMenu(menu.hidden));
-    document.addEventListener('click', (e) => { if (!menu.hidden && !e.target.closest('.fskills')) setMenu(false); });
-    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !menu.hidden) { setMenu(false); skillsBtn.focus(); } });
+    $('skills-clear').addEventListener('click', () => { state.skills = []; render(); $('skills-btn').focus(); });
 
-    $('clear').addEventListener('click', () => { state.type = null; state.skills = []; setMenu(false); });
+    // Opening and closing the menus: one open at a time; outside click or Escape closes
+    const menus = ['skills', 'type'].map((key) => ({ btn: $(key + '-btn'), menu: $(key + '-menu') }));
+    const closeMenus = (except) => menus.forEach((m) => { if (m !== except) { m.menu.hidden = true; m.btn.setAttribute('aria-expanded', 'false'); } });
+    menus.forEach((m) => m.btn.addEventListener('click', () => {
+      const open = m.menu.hidden;
+      closeMenus(m);
+      m.menu.hidden = !open;
+      m.btn.setAttribute('aria-expanded', String(open));
+    }));
+    document.addEventListener('click', (e) => { if (!e.target.closest('.fcell')) closeMenus(); });
+    document.addEventListener('keydown', (e) => {
+      if (e.key !== 'Escape') return;
+      const open = menus.find((m) => !m.menu.hidden);
+      if (open) { closeMenus(); open.btn.focus(); }
+    });
+
+    const clearAll = () => { state.type = null; state.skills = []; closeMenus(); render(); };
 
     // Copy email
     let copiedTimer;
@@ -234,33 +255,53 @@
       copiedTimer = setTimeout(() => { $('copied').textContent = ''; }, 2500);
     });
 
+    // Rows open the case study in the modal. Before the modal script has loaded, the link sets the #id,
+    // and the modal opens it as soon as it's ready.
+    const openStudy = (e) => {
+      if (!window.openCaseStudy) return;
+      e.preventDefault();
+      window.openCaseStudy(e.currentTarget.dataset.study, e.currentTarget);
+    };
+
     function render() {
-      // Type toggle state and counts (counts respect the skills filter)
-      typeButtons.forEach((b) => {
-        b.setAttribute('aria-pressed', String(state.type === b._value));
-        b.querySelector('.n').textContent = CASE_STUDIES.filter((c) => (!b._value || c.type === b._value) && bySkill(c)).length;
+      // Type menu: state and counts (counts respect the skills filter)
+      typeInputs.forEach(({ input, n, value }) => {
+        input.checked = state.type === value;
+        n.textContent = CASE_STUDIES.filter((c) => (!value || c.type === value) && bySkill(c)).length;
       });
-      // Skills menu state and counts (counts respect the type filter)
+      $('type-val').textContent = state.type ? ': ' + state.type : '';
+      $('type-btn').classList.toggle('is-on', !!state.type);
+
+      // Skills menu: state and counts (counts respect the type filter)
       skillInputs.forEach(({ skill, input, n }) => {
         input.checked = state.skills.includes(skill);
         n.textContent = CASE_STUDIES.filter((c) => byType(c) && c.skills.includes(skill)).length;
       });
       const k = state.skills.length;
-      $('skills-label').textContent = k === 0 ? 'Any skill' : k === 1 ? state.skills[0] : k + ' skills';
-      skillsBtn.classList.toggle('is-hot', k > 0 || !menu.hidden);
-      $('clear').hidden = !(state.type || k);
+      $('skills-val').textContent = k === 0 ? '' : ': ' + (k === 1 ? state.skills[0] : k + ' skills');
+      $('skills-btn').classList.toggle('is-on', k > 0);
+      $('skills-clear').hidden = k === 0;
 
       // Rows
       const shown = CASE_STUDIES.filter((c) => byType(c) && bySkill(c));
-      $('count').textContent = shown.length + ' of ' + CASE_STUDIES.length;
+      $('count').textContent = shown.length + ' of ' + CASE_STUDIES.length + ' case studies';
       const list = $('rows');
       list.replaceChildren();
-      if (!shown.length) list.append(el('li', 'empty', 'No case studies match these filters.'));
+      if (!shown.length) {
+        const li = el('li', 'empty', 'No case studies match these filters.');
+        const clear = el('button', 'clear', 'Clear filters ✕');
+        clear.type = 'button';
+        clear.addEventListener('click', clearAll);
+        li.append(clear);
+        list.append(li);
+      }
       shown.forEach((c) => {
         const li = el('li', 'tr row');
         const name = el('span', 'name');
         const a = el('a', null, c.title);
-        a.href = c.href;
+        a.href = '#' + c.id;
+        a.dataset.study = c.id;
+        a.addEventListener('click', openStudy);
         name.append(a, el('span', 'product', c.product));
         li.append(el('span', 'date', c.date), name, el('span', 'meta col-skills', c.skills.join(' · ')), el('span', 'meta col-type', c.type));
         list.append(li);
@@ -268,5 +309,6 @@
     }
     render();
   </script>
+  <!--CASE-STUDY-MODAL-SCRIPT-->
 </body>
 </html>
