@@ -54,8 +54,7 @@
     /* Intro */
     .intro { padding: 36px 32px 32px; display: flex; flex-direction: column; gap: 14px; }
     .intro h1 { margin: 0; font: 700 64px/1.02 var(--sans); letter-spacing: -0.035em; color: var(--brand); }
-    .intro-row { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 12px 24px; }
-    .roles { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; }
+    .intro-row { display: flex; flex-wrap: wrap; align-items: center; gap: 0 12px; }
     .role { margin: 0; font: 400 14px var(--mono); letter-spacing: 0.1em; text-transform: uppercase; color: var(--text); }
     .contact { display: flex; align-items: center; gap: 12px; }
     .link { min-height: 44px; display: inline-flex; align-items: center; padding: 0; border: 0; background: none; cursor: pointer; font: 400 13px var(--mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--brand); text-decoration: underline; text-underline-offset: 4px; }
@@ -156,8 +155,13 @@
     @media (max-width: 560px) {
       .intro { padding: 28px 20px 24px; }
       .intro h1 { font-size: 44px; }
+      .intro-row, .contact { column-gap: 8px; }
       .th { padding: 12px 10px; letter-spacing: 0.02em; }
-      .th:first-child { padding-left: 20px; }
+      .th:first-child { padding-left: 12px; }
+      .tr { grid-template-columns: 6rem minmax(0, 1fr); }
+      .tr.thead { grid-template-columns: 6rem minmax(0, 1fr) auto auto; }
+      .date { padding: 20px 12px; gap: 8px; }
+      .fbtn .slash { display: none; }
       .fcell { padding: 0; }
       .fbtn { padding: 12px 10px; gap: 6px; }
     }
@@ -170,16 +174,13 @@
         <div class="intro">
           <h1 id="name" aria-label="Michelle Meksavanh">m:\meksavanh</h1>
           <div class="intro-row">
-            <div class="roles">
-              <p class="role">Design Technologist</p>
-              <span class="sep" aria-hidden="true">•</span>
-              <h2 class="role" id="work-title">Case studies</h2>
-            </div>
+            <p class="role">Design Technologist</p>
+            <span class="sep" aria-hidden="true">•</span>
             <div class="contact">
-              <span class="copied" id="copied" aria-live="polite"></span>
               <button type="button" class="link" id="copy-email" data-email="m.mksvn@gmail.com" aria-label="Email: copy m.mksvn@gmail.com">Email</button>
               <span class="sep" aria-hidden="true">•</span>
               <a class="link" href="/portfolio/Michelle-Meksavanh-Resume.pdf">Resume</a>
+              <span class="copied" id="copied" aria-live="polite"></span>
             </div>
           </div>
         </div>
@@ -188,15 +189,16 @@
 
     <section id="work" class="rule grow" aria-labelledby="work-title">
       <div class="wrap">
+        <h2 class="visually-hidden" id="work-title">Case studies</h2>
         <svg class="cross cross--left" viewBox="0 0 13 13" aria-hidden="true"><path d="M6.5 0v13M0 6.5h13" stroke="currentColor" /></svg>
         <svg class="cross cross--right" viewBox="0 0 13 13" aria-hidden="true"><path d="M6.5 0v13M0 6.5h13" stroke="currentColor" /></svg>
 
         <div class="tr thead">
           <span class="th">/ Date</span>
-          <span class="th">/ Name</span>
+          <span class="th">/ Case study</span>
           <div class="th fcell" data-filter="skills">
             <button type="button" class="fbtn" id="skills-btn" aria-expanded="false" aria-controls="skills-menu">
-              <span class="fval">/ Skills<span id="skills-val"></span></span>
+              <span class="fval"><span class="slash">/ </span>Skills<span id="skills-val"></span></span>
               <svg width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" /></svg>
             </button>
             <div class="menu" id="skills-menu" hidden>
@@ -206,7 +208,7 @@
           </div>
           <div class="th fcell" data-filter="type">
             <button type="button" class="fbtn" id="type-btn" aria-expanded="false" aria-controls="type-menu">
-              <span class="fval">/ Type</span>
+              <span class="fval"><span class="slash">/ </span>Type</span>
               <svg width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" /></svg>
             </button>
             <div class="menu" id="type-menu" hidden>
